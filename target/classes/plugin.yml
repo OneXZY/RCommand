@@ -1,0 +1,59 @@
+name: Randomcommand
+version: '1.0-SNAPSHOT'
+main: one.meng.randomcommand.Randomcommand
+api-version: '1.21'
+load: STARTUP
+description: 随机指令插件 - 支持权重、PAPI变量、多执行身份
+author: Meng
+website: https://meng.one
+
+# 软依赖 PlaceholderAPI
+softdepend:
+  - PlaceholderAPI
+
+# 命令注册
+commands:
+  randomcommand:
+    description: 随机指令插件主命令
+    usage: /randomcommand <run|list|info|reload|help> [参数]
+    aliases:
+      - rc
+      - randcmd
+
+# 权限节点
+permissions:
+  # 管理员权限（包含所有权限）
+  randomcommand.admin:
+    description: 随机指令插件管理员权限
+    default: op
+    children:
+      randomcommand.use: true
+      randomcommand.list: true
+      randomcommand.info: true
+      randomcommand.reload: true
+      randomcommand.bypass.cooldown: true
+
+  # 基础使用权限
+  randomcommand.use:
+    description: 允许使用随机指令
+    default: true
+
+  # 列出指令组权限
+  randomcommand.list:
+    description: 允许列出所有指令组
+    default: true
+
+  # 查看指令组信息权限
+  randomcommand.info:
+    description: 允许查看指令组详情
+    default: true
+
+  # 重载配置权限
+  randomcommand.reload:
+    description: 允许重载插件配置
+    default: op
+
+  # 绕过冷却时间权限
+  randomcommand.bypass.cooldown:
+    description: 允许绕过冷却时间限制
+    default: op

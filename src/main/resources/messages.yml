@@ -1,0 +1,44 @@
+# Randomcommand 消息配置
+# 随机指令插件 - 自定义消息
+
+# 前缀
+prefix: "&8[&6RandomCmd&8] "
+
+# 通用消息
+messages:
+  # 无权限
+  no-permission: "&c你没有权限执行此操作！"
+  # 仅玩家可用
+  player-only: "&c此命令只能由玩家执行！"
+  # 指令组不存在
+  group-not-found: "&c指令组 &e%group% &c不存在！"
+  # 冷却中
+  cooldown: "&c请等待 &e%time% &c秒后再次使用！"
+  # 指令执行成功
+  command-executed: "&a随机指令已执行！"
+  # 配置重载成功
+  reload-success: "&a配置文件已重新加载！"
+  # 指令组列表标题
+  list-header: "&6===== 可用指令组 ====="
+  # 指令组列表项
+  list-item: "&e- &f%group% &7: %description%"
+  # 指令组列表为空
+  list-empty: "&7没有可用的指令组。"
+  # 帮助信息
+  help:
+    - "&6===== RandomCommand 帮助 ====="
+    - "&e/rc run <组名> &7- 执行指定组的随机指令"
+    - "&e/rc list &7- 列出所有可用的指令组"
+    - "&e/rc info <组名> &7- 查看指令组详情"
+    - "&e/rc reload &7- 重新加载配置文件"
+    - "&e/rc help &7- 显示此帮助信息"
+  # 指令组信息
+  info-header: "&6===== 指令组: %group% ====="
+  info-description: "&7描述: &f%description%"
+  info-permission: "&7权限: &f%permission%"
+  info-cooldown: "&7冷却: &f%cooldown% 秒"
+  info-commands: "&7指令数量: &f%count%"
+  # 黑名单指令警告
+  blacklisted-command: "&c此指令包含被禁止的命令，无法执行！"
+  # 控制台不允许
+  console-not-allowed: "&c控制台不允许执行此随机指令组！"

@@ -1,0 +1,30 @@
+# Randomcommand 配置文件
+# 随机指令插件 - 主配置
+
+# 是否启用调试模式
+debug: false
+
+# 默认冷却时间（秒），防止滥用
+default-cooldown: 5
+
+# 是否记录指令执行日志
+log-executions: true
+
+# PlaceholderAPI 集成
+placeholder-api:
+  # 是否启用 PAPI 变量解析
+  enabled: true
+
+# 安全设置
+security:
+  # 是否允许控制台执行随机指令
+  allow-console: true
+  # 黑名单指令（这些指令永远不会被执行）
+  blacklisted-commands:
+    - "op"
+    - "deop"
+    - "stop"
+    - "ban"
+    - "ban-ip"
+    - "pardon"
+    - "pardon-ip"

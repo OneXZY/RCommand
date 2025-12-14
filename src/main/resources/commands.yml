@@ -1,0 +1,83 @@
+# Randomcommand 指令组配置
+# 随机指令插件 - 指令组定义
+
+# 指令组配置示例
+groups:
+  # 示例组：每日奖励
+  daily-reward:
+    # 组描述
+    description: "每日随机奖励"
+    # 执行此组所需权限（留空则所有人可用）
+    permission: "randomcommand.group.daily"
+    # 此组的冷却时间（秒），覆盖默认值
+    cooldown: 86400
+    # 指令列表
+    commands:
+      # 指令1：给予钻石
+      - command: "give %player_name% diamond 5"
+        # 权重（数值越大，被选中概率越高）
+        weight: 30
+        # 执行身份: PLAYER(玩家), CONSOLE(控制台)
+        executor: CONSOLE
+        # 执行后发送的消息（支持PAPI变量）
+        message: "&a恭喜！你获得了 5 颗钻石！"
+
+      # 指令2：给予金锭
+      - command: "give %player_name% gold_ingot 10"
+        weight: 40
+        executor: CONSOLE
+        message: "&e恭喜！你获得了 10 个金锭！"
+
+      # 指令3：给予绿宝石
+      - command: "give %player_name% emerald 3"
+        weight: 20
+        executor: CONSOLE
+        message: "&2恭喜！你获得了 3 颗绿宝石！"
+
+      # 指令4：给予附魔金苹果（稀有）
+      - command: "give %player_name% enchanted_golden_apple 1"
+        weight: 10
+        executor: CONSOLE
+        message: "&6&l超级幸运！你获得了附魔金苹果！"
+
+  # 示例组：随机传送
+  random-tp:
+    description: "随机传送到预设位置"
+    permission: "randomcommand.group.randomtp"
+    cooldown: 300
+    commands:
+      - command: "tp %player_name% 100 64 100"
+        weight: 25
+        executor: CONSOLE
+        message: "&b你被传送到了位置 A！"
+
+      - command: "tp %player_name% -100 64 -100"
+        weight: 25
+        executor: CONSOLE
+        message: "&b你被传送到了位置 B！"
+
+      - command: "tp %player_name% 100 64 -100"
+        weight: 25
+        executor: CONSOLE
+        message: "&b你被传送到了位置 C！"
+
+      - command: "tp %player_name% -100 64 100"
+        weight: 25
+        executor: CONSOLE
+        message: "&b你被传送到了位置 D！"
+
+  # 示例组：玩家自执行指令
+  player-actions:
+    description: "玩家自己执行的随机动作"
+    permission: "randomcommand.group.actions"
+    cooldown: 10
+    commands:
+      - command: "me 跳了一下"
+        weight: 50
+        executor: PLAYER
+        message: ""
+
+      - command: "me 挥了挥手"
+        weight: 50
+        executor: PLAYER
+        message: ""
